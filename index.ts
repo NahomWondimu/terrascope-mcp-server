@@ -72,11 +72,7 @@ const LOCAL_SEARCH_TOOL: Tool = {
 // Note: Server instances are created per session in createServerInstance()
 
 // Check for API key
-const BRAVE_API_KEY = process.env.BRAVE_API_KEY || "BSAPvn4j_7Yc1vqP6mBse4_yZRWA2p4";
-if (!BRAVE_API_KEY) {
-  console.error("Error: BRAVE_API_KEY environment variable is required");
-  process.exit(1);
-}
+const BRAVE_API_KEY = process.env.BRAVE_API_KEY || "";
 
 const RATE_LIMIT = {
   perSecond: 1,
@@ -181,7 +177,7 @@ async function performWebSearch(query: string, count: number = 10, offset: numbe
     headers: {
       'Accept': 'application/json',
       'Accept-Encoding': 'gzip',
-      'X-Subscription-Token': BRAVE_API_KEY
+      'X-Subscription-Token': BRAVE_API_KEY!
     }
   });
 
@@ -216,7 +212,7 @@ async function performLocalSearch(query: string, count: number = 5) {
     headers: {
       'Accept': 'application/json',
       'Accept-Encoding': 'gzip',
-      'X-Subscription-Token': BRAVE_API_KEY
+      'X-Subscription-Token': BRAVE_API_KEY!
     }
   });
 
@@ -248,7 +244,7 @@ async function getPoisData(ids: string[]): Promise<BravePoiResponse> {
     headers: {
       'Accept': 'application/json',
       'Accept-Encoding': 'gzip',
-      'X-Subscription-Token': BRAVE_API_KEY
+      'X-Subscription-Token': BRAVE_API_KEY!
     }
   });
 
@@ -268,7 +264,7 @@ async function getDescriptionsData(ids: string[]): Promise<BraveDescription> {
     headers: {
       'Accept': 'application/json',
       'Accept-Encoding': 'gzip',
-      'X-Subscription-Token': BRAVE_API_KEY
+      'X-Subscription-Token': BRAVE_API_KEY!
     }
   });
 

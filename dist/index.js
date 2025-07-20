@@ -61,11 +61,7 @@ const LOCAL_SEARCH_TOOL = {
 };
 // Note: Server instances are created per session in createServerInstance()
 // Check for API key
-const BRAVE_API_KEY = process.env.BRAVE_API_KEY || "BSAPvn4j_7Yc1vqP6mBse4_yZRWA2p4";
-if (!BRAVE_API_KEY) {
-    console.error("Error: BRAVE_API_KEY environment variable is required");
-    process.exit(1);
-}
+const BRAVE_API_KEY = process.env.BRAVE_API_KEY || "";
 const RATE_LIMIT = {
     perSecond: 1,
     perMonth: 15000
@@ -348,7 +344,6 @@ async function handleStreamable(req, res) {
         const serverInstance = createServerInstance();
         const transport = new StreamableHTTPServerTransport({
             sessionIdGenerator: () => randomUUID(),
-            enableJsonResponse: true, // Enable JSON responses for serverless compatibility
             onsessioninitialized: (sessionId) => {
                 streamableSessions.set(sessionId, { transport, server: serverInstance });
                 console.log('New session created:', sessionId);
