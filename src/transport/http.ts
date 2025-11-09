@@ -1,7 +1,8 @@
 import { createServer, IncomingMessage, ServerResponse } from 'http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { randomUUID } from 'crypto';
-import { createStandaloneServer } from '../server.js';
+import { createTerraScopeServer } from "../server.js";
+
 import { Config } from '../config.js';
 
 /** Session storage for streamable HTTP connections */
@@ -11,7 +12,7 @@ const sessions = new Map<string, { transport: StreamableHTTPServerTransport; ser
  * Starts the HTTP transport server
  * @param {Config} config - Server configuration
  */
-export function startHttpTransport(config: Config): void {
+export function startHttpTransport(config: Config, server: any): void {
     const httpServer = createServer();
 
     httpServer.on('request', async (req, res) => {
@@ -30,7 +31,7 @@ export function startHttpTransport(config: Config): void {
     });
 
     const host = config.isProduction ? '0.0.0.0' : 'localhost';
-    
+
     httpServer.listen(config.port, host, () => {
         logServerStart(config);
     });
@@ -83,7 +84,7 @@ async function createNewSession(
     res: ServerResponse,
     config: Config
 ): Promise<void> {
-    const serverInstance = createStandaloneServer(config.apiKey);
+    const serverInstance = createTerraScopeServer(config.apiKey);
     const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => randomUUID(),
         onsessioninitialized: (sessionId) => {
@@ -116,9 +117,9 @@ async function createNewSession(
  */
 function handleHealthCheck(res: ServerResponse): void {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ 
-        status: 'healthy', 
-        timestamp: new Date().toISOString() 
+    res.end(JSON.stringify({
+        status: 'healthy',
+        timestamp: new Date().toISOString()
     }));
 }
 
@@ -138,10 +139,10 @@ function handleNotFound(res: ServerResponse): void {
  * @private
  */
 function logServerStart(config: Config): void {
-    const displayUrl = config.isProduction 
-        ? `Port ${config.port}` 
+    const displayUrl = config.isProduction
+        ? `Port ${config.port}`
         : `http://localhost:${config.port}`;
-    
+
     console.log(`Brave Search MCP Server listening on ${displayUrl}`);
 
     if (!config.isProduction) {
